@@ -1,0 +1,2 @@
+-keep class com.yausername.** { *; }
+-keep class com.enes.vica.data.** { *; }
