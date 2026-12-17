@@ -1,0 +1,41 @@
+name: Build VICA Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: JDK 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.10.2 kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: VICA Release APK derle
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: APK dosyalarını hazırla
+        run: |
+          mkdir -p release-apks
+          cp app/build/outputs/apk/release/*.apk release-apks/
+          ls -lh release-apks/
+
+      - name: APK dosyalarını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: VICA-Android-APK
+          path: release-apks/*.apk
+          retention-days: 30
